@@ -124,6 +124,102 @@
       },
       "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 720,
       "tags": ["论文", "同行评审", "NDSS"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-cisco-psirt", "name": "Cisco PSIRT Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "cisco", "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["官方通告", "PSIRT", "网络设备"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-palo-alto-psirt", "name": "Palo Alto Networks Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://security.paloaltonetworks.com/rss.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "palo-alto", "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["官方通告", "PSIRT", "网络设备"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-ubuntu-usn", "name": "Ubuntu Security Notices", "kind": "rss",
+      "config": { "feedUrl": "https://ubuntu.com/security/notices/rss.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "Linux", "Ubuntu"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-debian-dsa", "name": "Debian Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://www.debian.org/security/dsa-long", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "Linux", "Debian"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-redhat-rhsa", "name": "Red Hat Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://security.access.redhat.com/data/meta/v1/rhsa.rss", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "Linux", "Red Hat"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-cisa-ics", "name": "CISA ICS Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["官方通告", "工控", "OT"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-cisa-ics-medical", "name": "CISA ICS Medical Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/ics-medical-advisories.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "医疗设备", "IoT/固件"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-certcc-vuls", "name": "CERT/CC Vulnerability Notes", "kind": "rss",
+      "config": { "feedUrl": "https://kb.cert.org/vuls/atomfeed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "cert-cc", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "协调披露", "多厂商"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-jpcert-alerts", "name": "JPCERT/CC Security Alerts", "kind": "rss",
+      "config": { "feedUrl": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "CERT", "日本"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-siemens-productcert", "name": "Siemens ProductCERT Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://cert-portal.siemens.com/productcert/rss/advisories.atom", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "PSIRT", "工控"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-sonicwall-psirt", "name": "SonicWall Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "PSIRT", "网络设备"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-aws-security-bulletins", "name": "AWS Security Bulletins", "kind": "rss",
+      "config": { "feedUrl": "https://aws.amazon.com/security/security-bulletins/rss/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "云安全", "AWS"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-google-cloud-bulletins", "name": "Google Cloud Security Bulletins", "kind": "rss",
+      "config": { "feedUrl": "https://docs.cloud.google.com/feeds/google-cloud-security-bulletins.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": "google", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方通告", "云安全", "Google Cloud"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-kubernetes-cve", "name": "Kubernetes Official CVE Feed", "kind": "rss",
+      "config": { "feedUrl": "https://k8s.io/docs/reference/issues-security/official-cve-feed/feed.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["官方通告", "云原生", "Kubernetes"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-gitlab-security-releases", "name": "GitLab Security Releases", "kind": "rss",
+      "config": { "feedUrl": "https://docs.gitlab.com/releases/patch-releases.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["官方通告", "供应链", "GitLab"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-jenkins-security", "name": "Jenkins Security Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://www.jenkins.io/security/advisories/rss.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["官方通告", "供应链", "Jenkins"], "site_fulltext": true, "syndicate_fulltext": true
     }
   ]
 }

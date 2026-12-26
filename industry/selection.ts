@@ -26,6 +26,7 @@ export const SELECTION = {
     poc_signal: { label: "PoC 与线索", threshold: 82 },
     preprint: { label: "论文预印本", threshold: 72 },
     peer_reviewed: { label: "同行评审论文", threshold: 65 },
+    routine_advisory: { label: "常规产品安全通告", threshold: 72 },
   } as Record<string, { label: string; threshold: number }>,
   /**
    * 没入选、但平均分高于这个数的资料，也用精选的写法（内容理解：标题、摘要、推荐理由）来写，

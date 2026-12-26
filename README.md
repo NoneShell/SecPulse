@@ -64,7 +64,7 @@ npm run test:web
 - 自部署实例允许网页和全文 RSS 展示已抓取的完整正文；仍保留原文链接与来源信息。
 - `industry/sources.json` 只负责首次导入；已经存在的信源不会被文件覆盖或删除。
 
-当前首发信源均经过 HTTP 可用性检查；本地 RSSHub 提供安全公众号聚合与 CISA KEV 今日漏洞源。
+当前信源均经过 HTTP 可用性与解析检查；本地 RSSHub 提供安全公众号聚合与 CISA KEV 今日漏洞源。官方安全通告覆盖 Cisco、Palo Alto Networks、Ubuntu、Debian、Red Hat、CISA ICS、CERT/CC、JPCERT/CC、Siemens ProductCERT、SonicWall、AWS、Google Cloud、Kubernetes、GitLab 和 Jenkins。新增通告源只回填近期内容，避免大型历史 Feed 淹没精选队列。
 
 论文发现源包括 arXiv `cs.CR`、IACR Cryptology ePrint，以及 USENIX Security 和 NDSS 官方论文页。预印本先经过摘要筛选，正式会议论文以同行评审信源单独标记；IEEE S&P 与 ACM CCS 要等官方逐篇论文链接/PDF 出现后再接入，避免把会议录标题误当论文。PDF 深度解析只面向后续入选论文。
 
