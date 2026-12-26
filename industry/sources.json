@@ -220,6 +220,66 @@
       "config": { "feedUrl": "https://www.jenkins.io/security/advisories/rss.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
       "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
       "tags": ["官方通告", "供应链", "Jenkins"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-crowdstrike-blog", "name": "CrowdStrike Blog", "kind": "rss",
+      "config": { "feedUrl": "https://www.crowdstrike.com/en-us/blog/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": "crowdstrike", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "事件响应", "攻击活动"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-sentinel-labs", "name": "SentinelLabs", "kind": "rss",
+      "config": { "feedUrl": "https://www.sentinelone.com/labs/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "恶意软件", "攻击组织"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-checkpoint-research", "name": "Check Point Research", "kind": "rss",
+      "config": { "feedUrl": "https://research.checkpoint.com/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "漏洞研究", "恶意软件"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-google-threat-intelligence", "name": "Google Threat Intelligence", "kind": "rss",
+      "config": { "feedUrl": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": "google", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "Mandiant", "攻击组织"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-cloudflare-security", "name": "Cloudflare Security Blog", "kind": "rss",
+      "config": { "feedUrl": "https://blog.cloudflare.com/tag/security/rss/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["Web安全", "DDoS", "互联网基础设施"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-securelist", "name": "Securelist", "kind": "rss",
+      "config": { "feedUrl": "https://securelist.com/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "恶意软件", "APT"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-eset-welivesecurity", "name": "ESET WeLiveSecurity", "kind": "rss",
+      "config": { "feedUrl": "https://www.welivesecurity.com/en/rss/feed/", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["威胁情报", "恶意软件", "安全研究"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-malwarebytes-labs", "name": "Malwarebytes Labs", "kind": "rss",
+      "config": { "feedUrl": "https://www.malwarebytes.com/blog/feed/index.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["恶意软件", "网络犯罪", "安全研究"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-portswigger-research", "name": "PortSwigger Research", "kind": "rss",
+      "config": { "feedUrl": "https://portswigger.net/research/rss", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["Web安全", "漏洞研究", "攻击技术"], "site_fulltext": true, "syndicate_fulltext": true
+    },
+    {
+      "id": "rss-sans-isc", "name": "SANS Internet Storm Center", "kind": "rss",
+      "config": { "feedUrl": "https://isc.sans.edu/rssfeed.xml", "publishedAfter": "2026-10-01T00:00:00Z", "_aihot": { "initialBackfillLimit": 5 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["事件响应", "检测分析", "网络威胁"], "site_fulltext": true, "syndicate_fulltext": true
     }
   ]
 }
