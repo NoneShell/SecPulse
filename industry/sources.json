@@ -5,85 +5,85 @@
       "id": "rss-cisa-advisories", "name": "CISA Cybersecurity Advisories", "kind": "rss",
       "config": { "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "_aihot": { "initialBackfillLimit": 12 } },
       "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 60,
-      "tags": ["官方", "漏洞", "应急"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方", "漏洞", "应急"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-microsoft-security", "name": "Microsoft Security Blog", "kind": "rss",
       "config": { "feedUrl": "https://www.microsoft.com/en-us/security/blog/feed/", "_aihot": { "initialBackfillLimit": 10 } },
       "tier": "T1", "owner_entity_id": "microsoft", "participation_mode": "editorial", "interval_minutes": 120,
-      "tags": ["官方", "威胁研究"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方", "威胁研究"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-google-project-zero", "name": "Google Project Zero", "kind": "rss",
       "config": { "feedUrl": "https://projectzero.google/feed.xml", "_aihot": { "initialBackfillLimit": 10 } },
       "tier": "T1", "owner_entity_id": "google", "participation_mode": "editorial", "interval_minutes": 180,
-      "tags": ["官方", "漏洞研究"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方", "漏洞研究"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-cisco-talos", "name": "Cisco Talos Intelligence", "kind": "rss",
       "config": { "feedUrl": "https://blog.talosintelligence.com/rss/", "_aihot": { "initialBackfillLimit": 10 } },
       "tier": "T1_5", "owner_entity_id": "cisco", "participation_mode": "editorial", "interval_minutes": 120,
-      "tags": ["官方研究", "威胁情报"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方研究", "威胁情报"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-unit42", "name": "Palo Alto Networks Unit 42", "kind": "rss",
       "config": { "feedUrl": "https://unit42.paloaltonetworks.com/feed/", "_aihot": { "initialBackfillLimit": 10 } },
       "tier": "T1_5", "owner_entity_id": "palo-alto", "participation_mode": "editorial", "interval_minutes": 120,
-      "tags": ["官方研究", "威胁情报"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方研究", "威胁情报"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-zdi", "name": "Zero Day Initiative", "kind": "rss",
       "config": { "feedUrl": "https://www.zerodayinitiative.com/rss/published/", "_aihot": { "initialBackfillLimit": 12 } },
       "tier": "T1_5", "owner_entity_id": "trendmicro", "participation_mode": "editorial", "interval_minutes": 120,
-      "tags": ["漏洞研究", "零日"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["漏洞研究", "零日"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-rapid7", "name": "Rapid7 Research", "kind": "rss",
       "config": { "feedUrl": "https://www.rapid7.com/rss.xml", "_aihot": { "initialBackfillLimit": 10 } },
       "tier": "T1_5", "owner_entity_id": "rapid7", "participation_mode": "editorial", "interval_minutes": 180,
-      "tags": ["漏洞研究", "检测响应"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["漏洞研究", "检测响应"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-trail-of-bits", "name": "Trail of Bits Blog", "kind": "rss",
       "config": { "feedUrl": "https://blog.trailofbits.com/index.xml", "_aihot": { "initialBackfillLimit": 8 } },
       "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 240,
-      "tags": ["安全研究", "工具"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["安全研究", "工具"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-watchtowr", "name": "watchTowr Labs", "kind": "rss",
       "config": { "feedUrl": "https://labs.watchtowr.com/rss/", "_aihot": { "initialBackfillLimit": 8 } },
       "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
-      "tags": ["漏洞研究", "攻击面"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["漏洞研究", "攻击面"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-dfir-report", "name": "The DFIR Report", "kind": "rss",
       "config": { "feedUrl": "https://thedfirreport.com/feed/", "_aihot": { "initialBackfillLimit": 8 } },
       "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
-      "tags": ["事件响应", "攻击链"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["事件响应", "攻击链"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-bleepingcomputer", "name": "BleepingComputer", "kind": "rss",
       "config": { "feedUrl": "https://www.bleepingcomputer.com/feed/", "_aihot": { "initialBackfillLimit": 12 } },
       "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 60,
-      "tags": ["安全媒体"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["安全媒体"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-freebuf", "name": "FreeBuf", "kind": "rss",
       "config": { "feedUrl": "https://www.freebuf.com/feed", "_aihot": { "initialBackfillLimit": 12 } },
       "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 90,
-      "tags": ["中文", "安全媒体"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["中文", "安全媒体"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-local-wechat-security", "name": "安全公众号聚合", "kind": "rss",
       "config": { "feedUrl": "http://localservices_rsshub:1200/localservices/wechat-security", "_aihot": { "initialBackfillLimit": 15 } },
       "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 60,
-      "tags": ["中文", "公众号"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["中文", "公众号"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
       "id": "rss-local-kev", "name": "CISA KEV 今日漏洞", "kind": "rss",
       "config": { "feedUrl": "http://localservices_rsshub:1200/localservices/vuln-today/kev", "_aihot": { "initialBackfillLimit": 15 } },
       "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 60,
-      "tags": ["官方数据", "在野利用"], "site_fulltext": false, "syndicate_fulltext": false
+      "tags": ["官方数据", "在野利用"], "site_fulltext": true, "syndicate_fulltext": true
     }
   ]
 }
