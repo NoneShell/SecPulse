@@ -126,7 +126,7 @@ export const papersServer = defineServerModule({
       }
       const detail = await paperDetail(req.params.id);
       if (!detail) return reply.code(404).header("Cache-Control", "no-store").send({ error: "not_found" });
-      await enqueueOn(paperDeepQueue, { paperId: req.params.id, manual: true }, { singletonKey: `manual:${req.params.id}` });
+      await enqueueOn(paperDeepQueue, { paperId: req.params.id, manual: true }, { singletonKey: `manual:${req.params.id}`, priority: 10 });
       return reply.code(202).header("Cache-Control", "no-store").send({ accepted: true });
     });
     app.get("/feed/papers.xml", async (_req, reply) => {
