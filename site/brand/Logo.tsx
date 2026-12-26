@@ -2,23 +2,30 @@
 // 这里用站名排字；有自己的 Logo 时，把 Wordmark 换成你的 SVG（保持同样的参数）。
 import { SITE } from "../site.ts";
 
+function PulseShield({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path d="M24 3 41 9v13c0 11-6.7 19.6-17 23C13.7 41.6 7 33 7 22V9l17-6Z" fill="currentColor" opacity=".16" />
+      <path d="M24 4.5 39.5 10v12c0 10-5.9 17.7-15.5 21-9.6-3.3-15.5-11-15.5-21V10L24 4.5Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M12.5 24h7l3-7 4.5 14 3.5-7h5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function Wordmark({ size = 24, className = "", title = SITE.name }: { size?: number; className?: string; title?: string }) {
   return (
     <span className={`inline-flex items-center font-black leading-none tracking-[-0.03em] ${className}`} style={{ fontSize: Math.round(size * 0.92) }} aria-label={title} role="img">
-      <span aria-hidden="true" className="mr-[0.3em] inline-block size-[0.42em] rounded-full bg-accent" />
+      <PulseShield className="mr-[0.32em] size-[1.15em] text-accent" />
       <span aria-hidden="true">{SITE.name}</span>
     </span>
   );
 }
 
-/** A ring with a dot; spinning, it is the loader. */
+/** The shield mark; spinning, it is the loader. */
 export function RingMark({ className = "", spinning = false }: { className?: string; spinning?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <g style={spinning ? { transformOrigin: "12px 12px", animation: "spin-slow 1.1s linear infinite" } : undefined}>
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="42 15" />
-      </g>
-      <circle cx="12" cy="12" r="2.6" fill="currentColor" />
-    </svg>
+    <span className={className} style={spinning ? { transformOrigin: "center", animation: "spin-slow 1.1s linear infinite" } : undefined}>
+      <PulseShield className="size-full" />
+    </span>
   );
 }

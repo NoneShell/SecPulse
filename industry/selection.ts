@@ -11,6 +11,7 @@ export const SELECTION = {
    *   T1 官方一手（官网、官方博客、机构）· T1_5 官方账号、准官方创作者 · T2 媒体与个人
    * 分级 EXCLUDE_MP 以及这里没有列出的分级，不参与精选评分（只进“全部动态”）。
    */
+  // 初始沿用引擎默认门槛；上线前用 SecPulse 的 100–200 条金标样本重新校准。
   thresholds: { T1: 60, T1_5: 65, T2: 76 } as Record<string, number>,
   /**
    * 信源类别 → 门槛下限。分级只说明来源是不是官方、一手；有些官方信源的日常内容主要写给开发者或业内，
@@ -20,8 +21,9 @@ export const SELECTION = {
    *   leaderboard 评测榜单：给各家模型跑分、排名的评测机构
    */
   classes: {
-    ecosystem: { label: "生态与基础设施", threshold: 70 },
-    leaderboard: { label: "评测榜单", threshold: 76 },
+    vendor_blog: { label: "厂商安全博客", threshold: 70 },
+    media_digest: { label: "安全媒体与聚合", threshold: 78 },
+    poc_signal: { label: "PoC 与线索", threshold: 82 },
   } as Record<string, { label: string; threshold: number }>,
   /**
    * 没入选、但平均分高于这个数的资料，也用精选的写法（内容理解：标题、摘要、推荐理由）来写，

@@ -1,370 +1,89 @@
 {
-  "$comment": "示范信源：首次启动时导入（scripts/seed.ts），已存在的不会被覆盖。之后在后台“信源”里新建、修改和暂停。字段说明见 docs/customize.md。",
+  "$comment": "SecPulse 首次启动的安全信源。只补充数据库中不存在的 id；后续变更通过运维脚本管理。默认只展示摘要和原文链接。",
   "sources": [
     {
-      "id": "rss-openai-news",
-      "name": "OpenAI News",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://openai.com/news/rss.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "openai",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-cisa-advisories", "name": "CISA Cybersecurity Advisories", "kind": "rss",
+      "config": { "feedUrl": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "_aihot": { "initialBackfillLimit": 12 } },
+      "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["官方", "漏洞", "应急"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-google-deepmind",
-      "name": "Google DeepMind",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://deepmind.google/blog/rss.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "google",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-microsoft-security", "name": "Microsoft Security Blog", "kind": "rss",
+      "config": { "feedUrl": "https://www.microsoft.com/en-us/security/blog/feed/", "_aihot": { "initialBackfillLimit": 10 } },
+      "tier": "T1", "owner_entity_id": "microsoft", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方", "威胁研究"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-google-research",
-      "name": "Google Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://research.google/blog/rss/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "google",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方",
-        "研究"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-google-project-zero", "name": "Google Project Zero", "kind": "rss",
+      "config": { "feedUrl": "https://projectzero.google/feed.xml", "_aihot": { "initialBackfillLimit": 10 } },
+      "tier": "T1", "owner_entity_id": "google", "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["官方", "漏洞研究"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-hugging-face",
-      "name": "Hugging Face Blog",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://huggingface.co/blog/feed.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "hugging-face",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方",
-        "开源"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-cisco-talos", "name": "Cisco Talos Intelligence", "kind": "rss",
+      "config": { "feedUrl": "https://blog.talosintelligence.com/rss/", "_aihot": { "initialBackfillLimit": 10 } },
+      "tier": "T1_5", "owner_entity_id": "cisco", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方研究", "威胁情报"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-microsoft-research",
-      "name": "Microsoft Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "microsoft",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方",
-        "研究"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-unit42", "name": "Palo Alto Networks Unit 42", "kind": "rss",
+      "config": { "feedUrl": "https://unit42.paloaltonetworks.com/feed/", "_aihot": { "initialBackfillLimit": 10 } },
+      "tier": "T1_5", "owner_entity_id": "palo-alto", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["官方研究", "威胁情报"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-nvidia-blog",
-      "name": "NVIDIA Blog",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://blogs.nvidia.com/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": "nvidia",
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-zdi", "name": "Zero Day Initiative", "kind": "rss",
+      "config": { "feedUrl": "https://www.zerodayinitiative.com/rss/published/", "_aihot": { "initialBackfillLimit": 12 } },
+      "tier": "T1_5", "owner_entity_id": "trendmicro", "participation_mode": "editorial", "interval_minutes": 120,
+      "tags": ["漏洞研究", "零日"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-aws-ml",
-      "name": "AWS Machine Learning Blog",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方",
-        "教程"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-rapid7", "name": "Rapid7 Research", "kind": "rss",
+      "config": { "feedUrl": "https://www.rapid7.com/rss.xml", "_aihot": { "initialBackfillLimit": 10 } },
+      "tier": "T1_5", "owner_entity_id": "rapid7", "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["漏洞研究", "检测响应"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-github-ai",
-      "name": "GitHub Blog · AI & ML",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://github.blog/ai-and-ml/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-trail-of-bits", "name": "Trail of Bits Blog", "kind": "rss",
+      "config": { "feedUrl": "https://blog.trailofbits.com/index.xml", "_aihot": { "initialBackfillLimit": 8 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 240,
+      "tags": ["安全研究", "工具"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-mistral",
-      "name": "Mistral AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://mistral.ai/news/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "官方"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-watchtowr", "name": "watchTowr Labs", "kind": "rss",
+      "config": { "feedUrl": "https://labs.watchtowr.com/rss/", "_aihot": { "initialBackfillLimit": 8 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["漏洞研究", "攻击面"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-bair",
-      "name": "Berkeley AI Research",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T1",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "研究"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-dfir-report", "name": "The DFIR Report", "kind": "rss",
+      "config": { "feedUrl": "https://thedfirreport.com/feed/", "_aihot": { "initialBackfillLimit": 8 } },
+      "tier": "T1_5", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 180,
+      "tags": ["事件响应", "攻击链"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-the-verge-ai",
-      "name": "The Verge · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-bleepingcomputer", "name": "BleepingComputer", "kind": "rss",
+      "config": { "feedUrl": "https://www.bleepingcomputer.com/feed/", "_aihot": { "initialBackfillLimit": 12 } },
+      "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["安全媒体"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-techcrunch-ai",
-      "name": "TechCrunch · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-freebuf", "name": "FreeBuf", "kind": "rss",
+      "config": { "feedUrl": "https://www.freebuf.com/feed", "_aihot": { "initialBackfillLimit": 12 } },
+      "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 90,
+      "tags": ["中文", "安全媒体"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-ars-technica-ai",
-      "name": "Ars Technica · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://arstechnica.com/ai/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-local-wechat-security", "name": "安全公众号聚合", "kind": "rss",
+      "config": { "feedUrl": "http://localservices_rsshub:1200/localservices/wechat-security", "_aihot": { "initialBackfillLimit": 15 } },
+      "tier": "T2", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["中文", "公众号"], "site_fulltext": false, "syndicate_fulltext": false
     },
     {
-      "id": "rss-mit-tech-review-ai",
-      "name": "MIT Technology Review · AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-the-decoder",
-      "name": "The Decoder",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://the-decoder.com/feed/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 60,
-      "tags": [
-        "媒体"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-simon-willison",
-      "name": "Simon Willison",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://simonwillison.net/atom/everything/",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "个人"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-import-ai",
-      "name": "Import AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://importai.substack.com/feed",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "个人",
-        "周刊"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
-    },
-    {
-      "id": "rss-latent-space",
-      "name": "Latent Space",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.latent.space/feed",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "个人"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false
+      "id": "rss-local-kev", "name": "CISA KEV 今日漏洞", "kind": "rss",
+      "config": { "feedUrl": "http://localservices_rsshub:1200/localservices/vuln-today/kev", "_aihot": { "initialBackfillLimit": 15 } },
+      "tier": "T1", "owner_entity_id": "cisa", "participation_mode": "editorial", "interval_minutes": 60,
+      "tags": ["官方数据", "在野利用"], "site_fulltext": false, "syndicate_fulltext": false
     }
   ]
 }
