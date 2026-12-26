@@ -7,7 +7,8 @@ export const CATEGORIES = [
   { key: "threat-intelligence", tagColor: "purple", label: "威胁情报", feedLabel: "威胁情报", section: "威胁情报", guide: "攻击组织、恶意软件家族、基础设施、技战术和可核验 IOC 的研究与更新。" },
   { key: "application-cloud", tagColor: "blue", label: "应用与云", feedLabel: "应用、云与供应链安全", section: "安全工程", guide: "Web、身份、云、容器、Kubernetes、开发安全和软件供应链的漏洞、攻击与防御实践。" },
   { key: "iot-ot-firmware", tagColor: "turquoise", label: "IoT 与固件", feedLabel: "IoT、固件与工控安全", section: "IoT、固件与工控", guide: "路由器、嵌入式设备、固件、移动终端、物联网和工控系统的安全研究、漏洞与攻击。" },
-  { key: "research-tools", tagColor: "green", label: "研究与工具", feedLabel: "安全研究与工具", section: "研究与实践", guide: "有可复用方法或新发现的安全研究、论文、检测方法、开源工具和高质量技术实践。", commentary: true },
+  { key: "papers", tagColor: "violet", label: "安全论文", feedLabel: "网络安全论文", section: "论文与学术研究", guide: "以论文、预印本或正式会议录为主要载体，提出新的安全问题、方法、系统、测量或实验结论。厂商研究博客、漏洞分析和工具发布不因技术深入而归入论文。" },
+  { key: "research-tools", tagColor: "green", label: "研究与工具", feedLabel: "安全研究与工具", section: "研究与实践", guide: "论文之外，有可复用方法或新发现的漏洞研究、检测方法、开源工具和高质量技术实践。", commentary: true },
   { key: "incidents-policy", tagColor: "gray", label: "事件与政策", feedLabel: "安全事件与政策", section: "事件与政策", guide: "数据泄露、供应链事故、执法行动、行业变化、法律法规和安全政策；单纯市场营销或泛科技新闻不收。" },
 ] as const satisfies ReadonlyArray<{ key: string; tagColor: string; label: string; feedLabel?: string; section: string; guide: string; commentary?: true }>;
 
@@ -35,7 +36,7 @@ export const CATEGORY_TAGS = [
 ] as const;
 
 export const TOPIC_TAGS = [
-  "RCE", "权限提升", "身份认证", "Web安全", "云原生", "供应链", "IoT/固件", "工控/OT", "移动安全", "Windows", "Linux", "macOS", "开源生态", "漏洞利用", "防御/检测", "数据泄露", "加密/协议",
+  "RCE", "权限提升", "身份认证", "Web安全", "云原生", "供应链", "IoT/固件", "工控/OT", "移动安全", "Windows", "Linux", "macOS", "开源生态", "漏洞利用", "防御/检测", "数据泄露", "加密/协议", "系统安全", "程序分析", "隐私", "密码学", "硬件安全", "AI安全", "人因安全", "网络测量",
 ] as const;
 
 export const ENTITY_TAGS = ["CISA", "MITRE", "Microsoft", "Google", "Apple", "Cisco", "Palo Alto Networks", "Fortinet", "Broadcom", "GitHub"] as const;
@@ -49,6 +50,7 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   教程: "教程/实践", 指南: "教程/实践", 实践: "教程/实践", 应急: "事件响应", 取证: "事件响应",
   政策: "政策/监管", 监管: "政策/监管", 法规: "政策/监管", 泄露: "数据泄露", 固件: "IoT/固件", 物联网: "IoT/固件",
   容器: "云原生", Kubernetes: "云原生", K8s: "云原生", 软件供应链: "供应链", 检测: "防御/检测", 防御: "防御/检测",
+  系统研究: "系统安全", 程序分析: "程序分析", 隐私保护: "隐私", 应用密码学: "密码学", 侧信道: "硬件安全", 大模型安全: "AI安全", LLM安全: "AI安全", 用户研究: "人因安全", 测量研究: "网络测量",
 };
 
 export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {

@@ -16,7 +16,7 @@
 - `incident_policy`：安全事件、数据泄露、执法、法规、政策或行业变化
 - `tutorial_analysis`：教程、复盘、技术分析、配置指南或观点
 
-公开 PoC 不等于在野利用；没有真实利用证据时按 vulnerability_advisory、security_tool 或 research_paper。综合文章按主要新增信息选一类。
+`research_paper` 只用于有明确论文身份、作者与摘要/正文的方法研究；厂商博客、漏洞分析和工具说明即使技术深入，也按对应的漏洞、工具或教程类型。公开 PoC 不等于在野利用；没有真实利用证据时按 vulnerability_advisory、security_tool 或 research_paper。综合文章按主要新增信息选一类。
 
 ## 作者角色
 
@@ -28,10 +28,10 @@
 
 其后只能从白名单选择：
 
-- 主题：RCE、权限提升、身份认证、Web安全、云原生、供应链、IoT/固件、工控/OT、移动安全、Windows、Linux、macOS、开源生态、漏洞利用、防御/检测、数据泄露、加密/协议
+- 主题：RCE、权限提升、身份认证、Web安全、云原生、供应链、IoT/固件、工控/OT、移动安全、Windows、Linux、macOS、开源生态、漏洞利用、防御/检测、数据泄露、加密/协议、系统安全、程序分析、隐私、密码学、硬件安全、AI安全、人因安全、网络测量
 - 实体：CISA、MITRE、Microsoft、Google、Apple、Cisco、Palo Alto Networks、Fortinet、Broadcom、GitHub
 
-没有适用项就只返回首标签，不创造标签。`active_exploitation` 的首标签必须是“在野利用”；`vulnerability_advisory` 通常对应“漏洞披露”；`threat_report` 对应“威胁情报”或“恶意软件”。
+没有适用项就只返回首标签，不创造标签。`active_exploitation` 的首标签必须是“在野利用”；`vulnerability_advisory` 通常对应“漏洞披露”；`threat_report` 对应“威胁情报”或“恶意软件”；`research_paper` 对应“论文/研究”。
 
 ## 候选阅读价值
 

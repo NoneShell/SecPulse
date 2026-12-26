@@ -12,6 +12,7 @@ SecPulse 是面向个人研究与防御实践的网络安全情报日报。它�
 - Web、身份、云、容器和软件供应链安全
 - IoT、固件、移动终端与工控安全
 - 安全研究、检测方法、工具与工程实践
+- arXiv、IACR 与安全顶会论文
 - 数据泄露、事件响应、政策与监管
 
 公开 PoC 不会自动判定为在野利用；CVE、受影响版本、利用状态、IOC、归因和修复信息必须有原文支持。
@@ -64,6 +65,8 @@ npm run test:web
 - `industry/sources.json` 只负责首次导入；已经存在的信源不会被文件覆盖或删除。
 
 当前首发信源均经过 HTTP 可用性检查；本地 RSSHub 提供安全公众号聚合与 CISA KEV 今日漏洞源。
+
+论文发现源包括 arXiv `cs.CR`、IACR Cryptology ePrint，以及 DBLP 的 USENIX Security、NDSS、IEEE S&P 和 ACM CCS venue RSS。预印本先经过摘要筛选，正式会议论文以同行评审信源单独标记；PDF 深度解析只面向后续入选论文。
 
 ## 上游维护
 

@@ -17,7 +17,7 @@ test("SecPulse exposes stable cybersecurity identities", () => {
   assert.equal(SITE.name, "SecPulse");
   assert.equal(SITE.mcpPrefix, "secpulse");
   assert.deepEqual(CATEGORIES.map((category) => category.key), [
-    "vulnerabilities", "active-threats", "threat-intelligence", "application-cloud", "iot-ot-firmware", "research-tools", "incidents-policy",
+    "vulnerabilities", "active-threats", "threat-intelligence", "application-cloud", "iot-ot-firmware", "papers", "research-tools", "incidents-policy",
   ]);
   assert.ok(ITEM_TYPES.includes("active_exploitation"));
   assert.ok(CATEGORY_TAGS.includes("漏洞披露") && CATEGORY_TAGS.includes("在野利用"));
@@ -32,7 +32,7 @@ test("every security entity and topic has a reader-facing topic", () => {
 });
 
 test("seed sources are unique, full-text enabled and use supported transports", () => {
-  assert.ok(sources.sources.length >= 12);
+  assert.ok(sources.sources.length >= 20);
   assert.equal(new Set(sources.sources.map((source) => source.id)).size, sources.sources.length);
   for (const source of sources.sources) {
     assert.equal(source.kind, "rss");
