@@ -66,6 +66,13 @@ const HOP_BY_HOP_OR_MANAGED = new Set([
 const COMPRESSIBLE_TYPE = /^(?:text\/|application\/(?:json|x-sh|rss\+xml|xml|javascript|problem\+json)|image\/svg\+xml)/i;
 
 const PREFRESH_TOKEN = randomUUID();
+const servedFromOriginCache = new WeakSet<IncomingMessage>();
+
+/** Cached replies notify module read hooks inside this layer; the app-level onResponse hook must not repeat them. */
+export function isServedFromOriginCache(req: FastifyRequest): boolean {
+  return servedFromOriginCache.has(req.raw);
+}
+
 export function isInternalPrefresh(req: FastifyRequest): boolean {
   return req.headers["x-aihot-internal-prefresh"] === PREFRESH_TOKEN;
 }
@@ -198,7 +205,6 @@ export function attachOriginCache(app: FastifyInstance, opts: OriginCacheOptions
   // One signal per refresh is collected with it; a process-wide signal kept every page until the heap ran out.
   const prefreshing = new Map<string, { entry: CacheEntry; abort: AbortController }>();
   const missStates = new WeakMap<IncomingMessage, MissState>();
-  const servedFromCache = new WeakSet<IncomingMessage>();
   let cacheActive = opts.listenDb === false;
   let everConnected = false;
   let closing = false;
@@ -256,6 +262,13 @@ export function attachOriginCache(app: FastifyInstance, opts: OriginCacheOptions
     if (state.pending) store.settle(state.key, state.pending, entry);
   }
 
+  function notifyCachedAnswer(req: FastifyRequest, reply: FastifyReply, pathname: string): void {
+    for (const m of serverModules()) {
+      try { m.on?.requestAnswered?.(req, reply, pathname.replace(/\.data$/, "")); }
+      catch (error) { req.log.warn({ err: error, module: m.name }, "requestAnswered hook failed"); }
+    }
+  }
+
   async function sendCached(
     req: FastifyRequest,
     reply: FastifyReply,
@@ -269,7 +282,7 @@ export function attachOriginCache(app: FastifyInstance, opts: OriginCacheOptions
     const nowMs = Date.now();
     if (!store.current(entry.refreshUrl, entry) || entry.deadlineSec <= Math.floor(nowMs / 1000)) return false;
     maybeRefresh(entry.refreshUrl, entry, nowMs);
-    servedFromCache.add(req.raw);
+    servedFromOriginCache.add(req.raw);
     if (actorExit) {
       for (const m of serverModules()) m.on?.exitServed?.(actorExit, req);
     }
@@ -285,14 +298,17 @@ export function attachOriginCache(app: FastifyInstance, opts: OriginCacheOptions
       reply.removeHeader("Content-Type");
       reply.removeHeader("Content-Length");
       reply.removeHeader("Content-Encoding");
-      reply.code(304).send();
+      reply.code(304);
+      reply.send();
       return true;
     }
 
     const body = encoded ?? entry.raw;
     if (encoded) reply.header("Content-Encoding", enc!);
     reply.header("Content-Length", body.length);
-    reply.code(200).send(req.method === "HEAD" ? undefined : body);
+    reply.code(200);
+    notifyCachedAnswer(req, reply, entry.pathname);
+    reply.send(req.method === "HEAD" ? undefined : body);
     return true;
   }
 
@@ -338,7 +354,7 @@ export function attachOriginCache(app: FastifyInstance, opts: OriginCacheOptions
       }
       return payload;
     }
-    if (servedFromCache.has(req.raw)) return payload;
+    if (servedFromOriginCache.has(req.raw)) return payload;
     const state = missStates.get(req.raw);
     if (!state) return payload;
     missStates.delete(req.raw);

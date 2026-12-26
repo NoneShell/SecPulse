@@ -16,7 +16,7 @@ import { registerFeeds } from "./routes/feeds.ts";
 import { registerStatic } from "./routes/static.ts";
 import { registerMcp } from "./routes/mcp.ts";
 import { attachL0Snapshots, isInternalL0Warmup, type L0SnapshotsOptions } from "./http/l0-snapshots.ts";
-import { attachOriginCache, isInternalPrefresh, type OriginCacheOptions } from "./http/origin-cache.ts";
+import { attachOriginCache, isInternalPrefresh, isServedFromOriginCache, type OriginCacheOptions } from "./http/origin-cache.ts";
 import { sendProblem } from "./http/respond.ts";
 import { createWebSsrHandler, type WebSsrOptions } from "./http/web.ts";
 
@@ -77,7 +77,7 @@ export async function buildApp(options: { originCache?: boolean | OriginCacheOpt
     if (!logs.failures.has(req.raw) && (reply.statusCode >= 500 || (ms >= 1000 && path !== "/api/mcp" && !path.startsWith("/api/img-proxy")))) {
       req.log.warn({ reqId: req.id, route: req.routeOptions.url, method: req.method, path, status: reply.statusCode, ms }, "request");
     }
-    if (skipAnalytics.has(req.raw) || isInternalPrefresh(req) || isInternalL0Warmup(req)) return;
+    if (skipAnalytics.has(req.raw) || isInternalPrefresh(req) || isInternalL0Warmup(req) || isServedFromOriginCache(req)) return;
     for (const m of serverModules()) {
       try {
         m.on?.requestAnswered?.(req, reply, path);
