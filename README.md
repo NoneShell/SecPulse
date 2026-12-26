@@ -72,6 +72,12 @@ npm run test:web
 
 详细流程见 [docs/upstream-maintenance.md](docs/upstream-maintenance.md)。生产只部署通过测试的 `main` 提交，不直接跟随上游移动分支。
 
+## 论文深度阅读模块
+
+`modules/papers/` 提供独立的 `/papers` 论文库、预印本/同行评审筛选、版本映射、论文精选 RSS、MCP 搜索和 PDF 深度解读。公开论文元数据存放在模块自己的 PostgreSQL 表；PDF 与提取文本存放在 `AIHOT_DATA_DIR/papers/`。
+
+精选论文自动进入深度解析，其他论文可在详情页手动触发。PDF 由部署侧独立的 `paper-parser` 容器使用 Poppler 解析；该容器无外网、只读根文件系统、无 Linux capabilities，并限制 CPU、内存、进程数和临时空间。模型调用继续通过引擎的回执与预算机制，使用模型步骤 `papers`（环境变量 `PAPERS_MODEL` 可覆盖默认模型）。
+
 ## 许可与内容边界
 
 源码遵循上游 MIT License。第三方文章、公告和图片版权归各来源所有。SecPulse 只用于合法的安全研究、防御和信息整理，不授权对未经许可的系统进行扫描、利用或访问。

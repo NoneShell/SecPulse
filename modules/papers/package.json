@@ -1,0 +1,17 @@
+{
+  "name": "@aihot/papers",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./module.ts",
+    "./server": "./server.ts",
+    "./web": "./web.tsx",
+    "./contracts": "./contracts.ts"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "react": "19.3.0",
+    "react-router": "8.5.3",
+    "zod": "4.6.6"
+  }
+}
