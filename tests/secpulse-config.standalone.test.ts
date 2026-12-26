@@ -32,11 +32,11 @@ test("every security entity and topic has a reader-facing topic", () => {
 });
 
 test("seed sources are unique, full-text enabled and use supported transports", () => {
-  assert.ok(sources.sources.length >= 20);
+  assert.ok(sources.sources.length >= 18);
   assert.equal(new Set(sources.sources.map((source) => source.id)).size, sources.sources.length);
   for (const source of sources.sources) {
-    assert.equal(source.kind, "rss");
-    assert.match(source.config.feedUrl ?? "", /^https?:\/\//);
+    assert.ok(["rss", "web_list"].includes(source.kind));
+    assert.match(source.config.feedUrl ?? (source.config as { url?: string }).url ?? "", /^https?:\/\//);
     assert.equal(source.site_fulltext, true);
     assert.equal(source.syndicate_fulltext, true);
   }

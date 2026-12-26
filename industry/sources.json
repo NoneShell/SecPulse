@@ -98,28 +98,32 @@
       "tags": ["论文", "预印本", "密码学"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
-      "id": "rss-dblp-usenix-security", "name": "DBLP · USENIX Security", "kind": "rss",
-      "config": { "feedUrl": "https://api.dblp.org/v1/streams/conf/uss.rss?app=SecPulse_1.0", "_aihot": { "initialBackfillLimit": 20 } },
+      "id": "web-usenix-security-papers", "name": "USENIX Security · Technical Sessions", "kind": "web_list",
+      "config": {
+        "url": "https://www.usenix.org/conference/usenixsecurity26/technical-sessions",
+        "itemSelector": "article.node-paper",
+        "linkSelector": "h2 a[href]",
+        "titleSelector": "h2 a[href]",
+        "allowUrlPrefixes": ["https://www.usenix.org/conference/usenixsecurity26/presentation/"],
+        "detail": { "maxFetches": 20, "summarySelector": ".field-name-field-paper-description" },
+        "_aihot": { "initialBackfillLimit": 20 }
+      },
       "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 720,
       "tags": ["论文", "同行评审", "USENIX Security"], "site_fulltext": true, "syndicate_fulltext": true
     },
     {
-      "id": "rss-dblp-ndss", "name": "DBLP · NDSS", "kind": "rss",
-      "config": { "feedUrl": "https://api.dblp.org/v1/streams/conf/ndss.rss?app=SecPulse_1.0", "_aihot": { "initialBackfillLimit": 20 } },
+      "id": "web-ndss-papers", "name": "NDSS · Accepted Papers", "kind": "web_list",
+      "config": {
+        "url": "https://www.ndss-symposium.org/ndss2026/accepted-papers/",
+        "itemSelector": "h2.pt-cv-title",
+        "linkSelector": "a[href]",
+        "titleSelector": "a[href]",
+        "allowUrlPrefixes": ["https://www.ndss-symposium.org/ndss-paper/"],
+        "detail": { "maxFetches": 20, "summarySelector": ".paper-data" },
+        "_aihot": { "initialBackfillLimit": 20 }
+      },
       "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 720,
       "tags": ["论文", "同行评审", "NDSS"], "site_fulltext": true, "syndicate_fulltext": true
-    },
-    {
-      "id": "rss-dblp-ieee-sp", "name": "DBLP · IEEE Symposium on Security and Privacy", "kind": "rss",
-      "config": { "feedUrl": "https://api.dblp.org/v1/streams/conf/sp.rss?app=SecPulse_1.0", "_aihot": { "initialBackfillLimit": 20 } },
-      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 720,
-      "tags": ["论文", "同行评审", "IEEE S&P"], "site_fulltext": true, "syndicate_fulltext": true
-    },
-    {
-      "id": "rss-dblp-acm-ccs", "name": "DBLP · ACM CCS", "kind": "rss",
-      "config": { "feedUrl": "https://api.dblp.org/v1/streams/conf/ccs.rss?app=SecPulse_1.0", "_aihot": { "initialBackfillLimit": 20 } },
-      "tier": "T1", "owner_entity_id": null, "participation_mode": "editorial", "interval_minutes": 720,
-      "tags": ["论文", "同行评审", "ACM CCS"], "site_fulltext": true, "syndicate_fulltext": true
     }
   ]
 }

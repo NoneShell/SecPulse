@@ -66,7 +66,7 @@ npm run test:web
 
 当前首发信源均经过 HTTP 可用性检查；本地 RSSHub 提供安全公众号聚合与 CISA KEV 今日漏洞源。
 
-论文发现源包括 arXiv `cs.CR`、IACR Cryptology ePrint，以及 DBLP 的 USENIX Security、NDSS、IEEE S&P 和 ACM CCS venue RSS。预印本先经过摘要筛选，正式会议论文以同行评审信源单独标记；PDF 深度解析只面向后续入选论文。
+论文发现源包括 arXiv `cs.CR`、IACR Cryptology ePrint，以及 USENIX Security 和 NDSS 官方论文页。预印本先经过摘要筛选，正式会议论文以同行评审信源单独标记；IEEE S&P 与 ACM CCS 要等官方逐篇论文链接/PDF 出现后再接入，避免把会议录标题误当论文。PDF 深度解析只面向后续入选论文。
 
 ## 上游维护
 
