@@ -89,7 +89,7 @@ export async function listPapers(input: { page?: number; q?: string | null; kind
     sql<PaperRow[]>`SELECT pl.* FROM paper_library pl WHERE ${where}
       ORDER BY pl.published_at DESC NULLS LAST, pl.updated_at DESC, pl.id LIMIT ${limit} OFFSET ${offset}`,
     sql<PaperRow[]>`SELECT pl.* FROM paper_library pl WHERE ${PUBLIC_PAPER} AND pl.selected
-      AND coalesce(pl.published_at, pl.updated_at) > now() - interval '7 days'
+      AND pl.updated_at > now() - interval '7 days'
       ORDER BY pl.score DESC NULLS LAST, pl.updated_at DESC LIMIT 6`,
     sql<{ count: number }[]>`SELECT count(*)::int AS count FROM paper_library pl WHERE ${where}`,
     sql<{ total: number; selected: number; deep_read: number; preprints: number; peer_reviewed: number }[]>`
